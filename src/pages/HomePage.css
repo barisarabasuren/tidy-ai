@@ -1,0 +1,15 @@
+.home-layout {
+    height: 100vh;
+    background: var(--neutral-13);
+}
+
+.home-sidebar.ant-layout-sider {
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--neutral-12);
+}
+
+.home-content {
+    min-width: 0;
+    background: var(--neutral-13);
+}

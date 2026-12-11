@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: react-antd-frontend
+  labels:
+    app: react-antd-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: react-antd-frontend
+  template:
+    metadata:
+      labels:
+        app: react-antd-frontend
+    spec:
+      containers:
+      - name: react-antd-frontend
+        image: your-docker-image:latest
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: react-antd-frontend
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: react-antd-frontend

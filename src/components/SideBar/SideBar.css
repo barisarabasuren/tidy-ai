@@ -1,0 +1,70 @@
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.sidebar-brand img {
+    display: block;
+    width: 120px;
+    height: auto;
+}
+
+.sidebar-menu {
+    --menu-background: var(--neutral-12);
+    --menu-text: var(--neutral-3);
+    --menu-muted-text: var(--neutral-6);
+    --menu-hover-background: var(--neutral-9);
+    --menu-selected-background: var(--neutral-10);
+    --menu-focus-ring: var(--neutral-7);
+}
+
+.sidebar-menu.ant-menu-dark.ant-menu-dark,
+.sidebar-menu.ant-menu-dark.ant-menu-dark .ant-menu-sub,
+.sidebar-menu.ant-menu-dark.ant-menu-dark .ant-menu-inline.ant-menu-sub {
+    background-color: var(--menu-background);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-item,
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title {
+    color: var(--menu-text);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-item .anticon,
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title .anticon {
+    color: var(--menu-muted-text);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-item:hover,
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title:hover {
+    background-color: var(--menu-hover-background);
+    color: var(--menu-text);
+}
+
+.sidebar-menu.ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected,
+.sidebar-menu.ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected:hover {
+    background-color: var(--menu-selected-background);
+    color: var(--neutral-1);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-item-selected .anticon {
+    color: var(--neutral-1);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title {
+    color: var(--menu-text);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title:focus-visible {
+    box-shadow: 0 0 0 2px var(--menu-focus-ring);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title .ant-menu-submenu-arrow::before,
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title .ant-menu-submenu-arrow::after {
+    background: var(--menu-muted-text);
+}
+
+.sidebar-menu.ant-menu-dark .ant-menu-item:active,
+.sidebar-menu.ant-menu-dark .ant-menu-submenu-title:active {
+    background-color: var(--menu-hover-background);
+}
