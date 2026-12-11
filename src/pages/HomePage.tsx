@@ -5,13 +5,23 @@ import './HomePage.css';
 
 const { Sider, Content } = Layout;
 
-const HomePage: React.FC = () => {
+interface HomePageProps {
+  selectedKey: string;
+  onMenuSelect: (key: string) => void;
+  children: React.ReactNode;
+}
+
+const HomePage: React.FC<HomePageProps> = ({
+  selectedKey,
+  onMenuSelect,
+  children,
+}) => {
   return (
     <Layout className="home-layout">
       <Sider width={260} className="home-sidebar">
-        <SideBar />
+        <SideBar selectedKey={selectedKey} onMenuSelect={onMenuSelect} />
       </Sider>
-      <Content className="home-content">home page</Content>
+      <Content className="home-content">{children}</Content>
     </Layout>
   );
 };

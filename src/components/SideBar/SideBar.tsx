@@ -3,19 +3,22 @@ import { Menu } from 'antd';
 import { menuItems } from '../../mock/menuItems';
 import './SideBar.css';
 
-const SideBar: React.FC = () => {
+interface SideBarProps {
+  selectedKey: string;
+  onMenuSelect: (key: string) => void;
+}
+
+const SideBar: React.FC<SideBarProps> = ({ selectedKey, onMenuSelect }) => {
   return (
     <>
       <div className="sidebar-brand">
         <img src={`${process.env.PUBLIC_URL}/assets/logo.png`} alt="Tidy AI" />
       </div>
       <Menu
-        onClick={(event) => {
-          console.log('click ', event);
-        }}
+        onClick={({ key }) => onMenuSelect(key)}
         className="sidebar-menu"
         style={{ width: '100%' }}
-        defaultSelectedKeys={['new-chat']}
+        selectedKeys={[selectedKey]}
         defaultOpenKeys={['projects', 'other-conversations']}
         mode="inline"
         theme="dark"
