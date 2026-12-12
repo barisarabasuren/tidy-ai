@@ -132,12 +132,12 @@
 .prompt-actions .keep-tidy-button.ant-btn:hover,
 .prompt-actions .keep-tidy-button.ant-btn:focus,
 .prompt-actions .keep-tidy-button.ant-btn:active {
-    background: var(--neutral-11);
+    background: transparent;
     color: var(--neutral-3);
 }
 
 .prompt-actions .keep-tidy-button.is-selected.ant-btn {
-    background: var(--neutral-10);
+    background: var(--neutral-9);
     color: var(--neutral-3);
 }
 
