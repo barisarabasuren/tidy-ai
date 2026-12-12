@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Layout } from 'antd';
 import type { MockMenuItems } from './mock/menuItems';
 import { menuItems } from './mock/menuItems';
+import type { ChatConversation } from './mock/chatConversations';
 import { handleCreateChat } from './utils/handleCreateChat';
 import { CHAT_ID_PARAM, handleMenuSelect } from './utils/handleMenuSelect';
 import SideBar from './components/SideBar/SideBar';
@@ -19,6 +20,9 @@ const isChatId = (value: string | null): value is string =>
 const App: React.FC = () => {
   const [locationSearch, setLocationSearch] = useState(window.location.search);
   const [sidebarItems, setSidebarItems] = useState<MockMenuItems>(menuItems);
+  const [createdConversations, setCreatedConversations] = useState<
+    Record<string, ChatConversation>
+  >({});
   const chatId = new URLSearchParams(locationSearch).get(CHAT_ID_PARAM);
   const activeChatId = isChatId(chatId) ? chatId : null;
 
@@ -55,15 +59,23 @@ const App: React.FC = () => {
         }}
       >
         {activeChatId ? (
-          <ChatPage />
+          <ChatPage
+            chatId={activeChatId}
+            createdConversation={createdConversations[activeChatId]}
+          />
         ) : (
           <LandingPage
             items={sidebarItems}
-            onCreateChat={(selection) =>
-              handleCreateChat(selection, {
+            onCreateChat={(userPrompt, selection) =>
+              handleCreateChat(userPrompt, selection, {
                 sidebarItems,
                 setSidebarItems,
                 setLocationSearch,
+                setCreatedConversation: (chatKey, conversation) =>
+                  setCreatedConversations((current) => ({
+                    ...current,
+                    [chatKey]: conversation,
+                  })),
               })
             }
           />

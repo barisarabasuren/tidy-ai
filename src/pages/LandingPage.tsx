@@ -11,7 +11,10 @@ const PROJECT_SEARCH_DELAY_MS = 3000;
 
 interface LandingPageProps {
   items: MockMenuItems;
-  onCreateChat: (selection: TidyCardSelection | null) => void;
+  onCreateChat: (
+    userPrompt: string,
+    selection: TidyCardSelection | null,
+  ) => void;
 }
 
 const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
@@ -101,7 +104,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
       return;
     }
 
-    onCreateChat(isTidyEnabled ? destinationSelection : null);
+    onCreateChat(
+      message.trim(),
+      isTidyEnabled ? destinationSelection : null,
+    );
   };
 
   return (
