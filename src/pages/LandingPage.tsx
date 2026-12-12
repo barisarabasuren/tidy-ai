@@ -28,6 +28,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
   const matchingProjects = useProjectSearch(message, items);
   const canSend = message.trim().length > 0;
   const projectSearchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasManualNonProjectSelection = useRef(false);
   const hasValidTidyDestination =
     destinationSelection !== null &&
     (destinationSelection.destination !== 'projects' ||
@@ -39,11 +40,20 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
       (!isProjectSearchLoading && hasValidTidyDestination));
 
   useEffect(() => {
-    if (
-      !showTidyCard ||
-      isProjectSearchLoading ||
-      destinationSelection !== null
-    ) {
+    if (!showTidyCard || isProjectSearchLoading) {
+      return;
+    }
+
+    if (destinationSelection?.destination === 'projects') {
+      if (
+        !destinationSelection.projectKey ||
+        matchingProjects.some(
+          (project) => project.key === destinationSelection.projectKey,
+        )
+      ) {
+        return;
+      }
+    } else if (hasManualNonProjectSelection.current) {
       return;
     }
 
@@ -52,7 +62,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
         destination: 'projects',
         projectKey: matchingProjects[0].key,
       });
-    } else {
+    } else if (destinationSelection?.destination !== 'other-conversations') {
       setDestinationSelection({ destination: 'other-conversations' });
     }
   }, [
@@ -75,12 +85,16 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
     const nextMessage = event.target.value;
     setMessage(nextMessage);
     setLongText(nextMessage.length >= 5);
-    setDestinationSelection((selection) =>
-      selection?.destination === 'temporary-chats' ||
-      selection?.destination === 'other-conversations'
-        ? selection
-        : null,
-    );
+    setDestinationSelection((selection) => {
+      if (
+        selection?.destination === 'projects' &&
+        (nextMessage.length === 0 ||
+          (!selection.projectKey && selection.newProjectName === undefined))
+      ) {
+        return null;
+      }
+      return selection;
+    });
 
     if (projectSearchTimer.current !== null) {
       clearTimeout(projectSearchTimer.current);
@@ -101,7 +115,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
 
   const handleTidyToggle = () => {
     setIsTidyEnabled((enabled) => !enabled);
+    hasManualNonProjectSelection.current = false;
     setDestinationSelection(null);
+  };
+
+  const handleSelectionChange = (selection: TidyCardSelection) => {
+    hasManualNonProjectSelection.current = selection.destination !== 'projects';
+    setDestinationSelection(selection);
   };
 
   const handleSend = () => {
@@ -140,7 +160,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
             isSearching={isProjectSearchLoading}
             projects={matchingProjects}
             selection={destinationSelection}
-            onSelectionChange={setDestinationSelection}
+            onSelectionChange={handleSelectionChange}
           />
         )}
         <div

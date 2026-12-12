@@ -80,7 +80,7 @@
 .tidy-card-project-options.ant-radio-group {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 4px;
     margin-left: 21px;
 }
 

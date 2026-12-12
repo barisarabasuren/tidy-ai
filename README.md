@@ -24,7 +24,7 @@ The card brings the destination decision into the existing flow:
 - **Temporary chats:** provide a place for short-lived conversations that don't need a permanent home.
 - **Other conversations:** keep general or uncategorized chats accessible without requiring a project.
 
-When there's a match, the prototype selects the first matching project, while leaving the user in control of the destination. If there is no match, it defaults to Other conversations. With Keep it tidy disabled, a new conversation also goes there, without showing the destination card.
+When there's a match, the prototype selects the first matching project. A selected project stays selected while it remains a match; otherwise, the first match is selected, or Other conversations if there are no matches. Explicitly selected non-project destinations and new projects stay selected while typing. With Keep it tidy disabled, a new conversation also goes to Other conversations, without showing the destination card.
 
 ## Try the prototype locally
 
