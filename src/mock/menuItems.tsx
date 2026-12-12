@@ -6,7 +6,9 @@ import {
 } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 
-export const menuItems: NonNullable<MenuProps['items']> = [
+export type MockMenuItems = NonNullable<MenuProps['items']>;
+
+export const menuItems: MockMenuItems = [
   {
     key: 'new-chat',
     label: 'New Chat',

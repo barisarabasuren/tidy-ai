@@ -1,0 +1,167 @@
+.tidy-card {
+    min-height: 246px;
+    padding: 14px 12px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--neutral-8);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: var(--neutral-11);
+}
+
+.tidy-card-title {
+    color: var(--neutral-3);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.tidy-card-description {
+    margin: 2px 0 0;
+    color: var(--neutral-7);
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.tidy-card-content {
+    margin-top: 20px;
+}
+
+.tidy-card-options.ant-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tidy-card-option {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.tidy-card-option .ant-radio-wrapper {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    color: var(--neutral-3);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.tidy-card-option .ant-radio {
+    top: 0;
+}
+
+.tidy-card-option .ant-radio-inner {
+    width: 14px;
+    height: 14px;
+    border-color: var(--neutral-7);
+    background: transparent;
+}
+
+.tidy-card-option .ant-radio-checked .ant-radio-inner {
+    border-color: var(--neutral-3);
+}
+
+.tidy-card-option .ant-radio-inner::after {
+    background-color: var(--neutral-3);
+}
+
+.tidy-card-option .ant-radio-wrapper:hover .ant-radio-inner,
+.tidy-card-option .ant-radio:hover .ant-radio-inner {
+    border-color: var(--neutral-3);
+}
+
+.tidy-card-option-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tidy-card-project-options.ant-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-left: 21px;
+}
+
+.tidy-card-project-options .ant-radio-wrapper {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    color: var(--neutral-3);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.tidy-card-project-options .ant-radio {
+    top: 0;
+}
+
+.tidy-card-project-options .ant-radio-inner {
+    width: 14px;
+    height: 14px;
+    border-color: var(--neutral-7);
+    background: transparent;
+}
+
+.tidy-card-project-options .ant-radio-checked .ant-radio-inner {
+    border-color: var(--neutral-3);
+}
+
+.tidy-card-project-options .ant-radio-inner::after {
+    background-color: var(--neutral-3);
+}
+
+.tidy-card-project-options .ant-radio-wrapper:hover .ant-radio-inner,
+.tidy-card-project-options .ant-radio:hover .ant-radio-inner {
+    border-color: var(--neutral-3);
+}
+
+.tidy-card-project-status {
+    display: flex;
+    min-height: 18px;
+    align-items: center;
+    gap: 8px;
+    color: var(--neutral-7);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.tidy-card-project-status .anticon {
+    flex: 0 0 auto;
+    font-size: 14px;
+}
+
+.tidy-card-new-project {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tidy-card-new-project-input.ant-input {
+    width: 184px;
+    height: 24px;
+    padding: 2px 6px;
+    border-color: var(--neutral-9);
+    border-radius: 6px;
+    background: var(--neutral-12);
+    color: var(--neutral-3);
+    font-size: 11px;
+    box-shadow: none;
+}
+
+.tidy-card-new-project-input.ant-input::placeholder {
+    color: var(--neutral-7);
+}
+
+.tidy-card-new-project-input.ant-input:focus {
+    border-color: var(--neutral-7);
+    box-shadow: none;
+}
+
+.tidy-card-option-description {
+    margin: 0 0 0 21px;
+    color: var(--neutral-8);
+    font-size: 12px;
+    line-height: 20px;
+}

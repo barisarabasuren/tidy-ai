@@ -1,14 +1,34 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu } from 'antd';
-import { menuItems } from '../../mock/menuItems';
+import type { MockMenuItems } from '../../mock/menuItems';
+import { getAncestorKeys } from '../../utils/getAncestorKeys';
 import './SideBar.css';
 
 interface SideBarProps {
+  items: MockMenuItems;
   selectedKey: string;
   onMenuSelect: (key: string) => void;
 }
 
-const SideBar: React.FC<SideBarProps> = ({ selectedKey, onMenuSelect }) => {
+const SideBar: React.FC<SideBarProps> = ({
+  items,
+  selectedKey,
+  onMenuSelect,
+}) => {
+  const [openKeys, setOpenKeys] = useState([
+    'projects',
+    'other-conversations',
+  ]);
+
+  useEffect(() => {
+    const ancestors = getAncestorKeys(items, selectedKey);
+    if (ancestors) {
+      setOpenKeys((currentKeys) =>
+        Array.from(new Set([...currentKeys, ...ancestors])),
+      );
+    }
+  }, [items, selectedKey]);
+
   return (
     <>
       <div className="sidebar-brand">
@@ -18,11 +38,12 @@ const SideBar: React.FC<SideBarProps> = ({ selectedKey, onMenuSelect }) => {
         onClick={({ key }) => onMenuSelect(key)}
         className="sidebar-menu"
         style={{ width: '100%' }}
+        openKeys={openKeys}
+        onOpenChange={setOpenKeys}
         selectedKeys={[selectedKey]}
-        defaultOpenKeys={['projects', 'other-conversations']}
         mode="inline"
         theme="dark"
-        items={menuItems}
+        items={items}
       />
     </>
   );

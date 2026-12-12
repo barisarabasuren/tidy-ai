@@ -1,11 +1,16 @@
-import React from 'react';
-import { useEffect, useState } from 'react';
-import HomePage from './pages/HomePage';
+import React, { useEffect, useState } from 'react';
+import { Layout } from 'antd';
+import type { MockMenuItems } from './mock/menuItems';
+import { menuItems } from './mock/menuItems';
+import { handleCreateChat } from './utils/handleCreateChat';
+import { CHAT_ID_PARAM, handleMenuSelect } from './utils/handleMenuSelect';
+import SideBar from './components/SideBar/SideBar';
 import ChatPage from './pages/ChatPage';
+import LandingPage from './pages/LandingPage';
 import 'antd/dist/antd.css';
 import './styles/global.css';
 
-const CHAT_ID_PARAM = 'chatId';
+const { Sider, Content } = Layout;
 const NEW_CHAT_KEY = 'new-chat';
 
 const isChatId = (value: string | null): value is string =>
@@ -13,6 +18,7 @@ const isChatId = (value: string | null): value is string =>
 
 const App: React.FC = () => {
   const [locationSearch, setLocationSearch] = useState(window.location.search);
+  const [sidebarItems, setSidebarItems] = useState<MockMenuItems>(menuItems);
   const chatId = new URLSearchParams(locationSearch).get(CHAT_ID_PARAM);
   const activeChatId = isChatId(chatId) ? chatId : null;
 
@@ -23,34 +29,47 @@ const App: React.FC = () => {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleMenuSelect = (key: string) => {
-    const url = new URL(window.location.href);
-
-    if (key === NEW_CHAT_KEY) {
-      url.searchParams.delete(CHAT_ID_PARAM);
-    } else if (isChatId(key)) {
-      url.searchParams.set(CHAT_ID_PARAM, key);
-    } else {
-      return;
-    }
-
-    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
-    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-
-    if (nextUrl !== currentUrl) {
-      window.history.pushState(null, '', nextUrl);
-    }
-
-    setLocationSearch(url.search);
-  };
-
   return (
-    <HomePage
-      selectedKey={activeChatId ?? NEW_CHAT_KEY}
-      onMenuSelect={handleMenuSelect}
+    <Layout
+      style={{ height: '100vh', background: 'var(--neutral-13)' }}
     >
-      {activeChatId ? <ChatPage /> : 'home page'}
-    </HomePage>
+      <Sider
+        width={260}
+        style={{
+          height: '100vh',
+          overflowY: 'auto',
+          background: 'var(--neutral-12)',
+        }}
+      >
+        <SideBar
+          items={sidebarItems}
+          selectedKey={activeChatId ?? NEW_CHAT_KEY}
+          onMenuSelect={(key) => handleMenuSelect(key, setLocationSearch)}
+        />
+      </Sider>
+      <Content
+        style={{
+          display: 'flex',
+          minWidth: 0,
+          background: 'var(--neutral-13)',
+        }}
+      >
+        {activeChatId ? (
+          <ChatPage />
+        ) : (
+          <LandingPage
+            items={sidebarItems}
+            onCreateChat={(selection) =>
+              handleCreateChat(selection, {
+                sidebarItems,
+                setSidebarItems,
+                setLocationSearch,
+              })
+            }
+          />
+        )}
+      </Content>
+    </Layout>
   );
 };
 
