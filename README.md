@@ -42,6 +42,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 On mobile, use the navigation button to open the sidebar over the page.
 
+## Deployment
+
+GitHub Pages is built and deployed automatically when changes are pushed to
+`main`. In the repository's **Settings → Pages**, set the source to **GitHub
+Actions**. The site is published at
+https://barisarabasuren.github.io/tidy-ai/.
+
 ## Implementation and limitations
 
 This is a frontend prototype built with React, TypeScript, CSS, and Ant Design, not a production AI chat service.
