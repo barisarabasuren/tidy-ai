@@ -12,7 +12,7 @@ import './TidyCard.css';
 
 export type TidyCardSelection =
   | { destination: 'projects'; projectKey?: string; newProjectName?: string }
-  | { destination: 'one-week-stands' }
+  | { destination: 'temporary-chats' }
   | { destination: 'other-conversations' };
 
 interface TidyCardProps {
@@ -40,7 +40,7 @@ const TidyCard: React.FC<TidyCardProps> = ({
     const destination = event.target.value;
     if (
       destination === 'projects' ||
-      destination === 'one-week-stands' ||
+      destination === 'temporary-chats' ||
       destination === 'other-conversations'
     ) {
       onSelectionChange({ destination });
@@ -141,14 +141,14 @@ const TidyCard: React.FC<TidyCardProps> = ({
             </Radio.Group>
           </div>
           <div className="tidy-card-option">
-            <Radio value="one-week-stands">
+            <Radio value="temporary-chats">
               <span className="tidy-card-option-label">
                 <ClockCircleOutlined aria-hidden="true" />
-                One-week stands
+                Temporary chats
               </span>
             </Radio>
             <p className="tidy-card-option-description">
-              Quick look up - automatically archived in 7 days
+              Short-lived conversations that don't need a permanent home
             </p>
           </div>
           <div className="tidy-card-option">

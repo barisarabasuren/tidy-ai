@@ -170,10 +170,10 @@ export const handleCreateChat = (
     assistantResponse = selection
       ? "You wanted this chat in Other Conversations, here it is."
       : "Your chat is in Other Conversations. It's all set and easy to find whenever you need it.";
-  } else if (selection.destination === 'one-week-stands') {
-    nextItems = appendMenuItem(sidebarItems, 'one-week-stands', newChat);
+  } else if (selection.destination === 'temporary-chats') {
+    nextItems = appendMenuItem(sidebarItems, 'temporary-chats', newChat);
     assistantResponse =
-      "No need to save this conversation? No worries, it'll expire in a week. If you change your mind, move it to another destination before then.";
+      "Your chat is in Temporary chats, a place for conversations you don't need to keep permanently.";
   } else if (selection.projectKey) {
     const projectName = findMenuLabel(sidebarItems, selection.projectKey);
     if (!projectName) {

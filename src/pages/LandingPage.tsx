@@ -76,7 +76,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ items, onCreateChat }) => {
     setMessage(nextMessage);
     setLongText(nextMessage.length >= 5);
     setDestinationSelection((selection) =>
-      selection?.destination === 'one-week-stands' ||
+      selection?.destination === 'temporary-chats' ||
       selection?.destination === 'other-conversations'
         ? selection
         : null,

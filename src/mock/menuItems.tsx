@@ -49,8 +49,8 @@ export const menuItems: MockMenuItems = [
     ],
   },
   {
-    key: 'one-week-stands',
-    label: 'One-week stands',
+    key: 'temporary-chats',
+    label: 'Temporary chats',
     icon: <ClockCircleOutlined />,
     children: [
       { key: '51086324', label: 'Eiffel Tower height?' },

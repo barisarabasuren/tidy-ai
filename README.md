@@ -21,7 +21,7 @@ I considered adding a separate destination-selection screen between writing a pr
 The card brings the destination decision into the existing flow:
 
 - **Projects:** suggest an existing matching project or let the user create one.
-- **One-week stands:** provide a place for short-lived conversations that don't need a permanent home.
+- **Temporary chats:** provide a place for short-lived conversations that don't need a permanent home.
 - **Other conversations:** keep general or uncategorized chats accessible without requiring a project.
 
 When there's a match, the prototype selects the first matching project, while leaving the user in control of the destination. If there is no match, it defaults to Other conversations. With Keep it tidy disabled, a new conversation also goes there, without showing the destination card.
@@ -56,5 +56,5 @@ This is a frontend prototype built with React, TypeScript, CSS, and Ant Design, 
 - Projects and existing conversations use mock data. Matching is based on predefined keywords and project names, not AI or semantic search. The loading delay is simulated, and the first match is selected rather than ranked by relevance.
 - Responses are predefined; no AI model, backend, authentication, or real chat service is connected. The conversation composer is currently read-only.
 - New chats and projects are held in memory and are lost on refresh.
-- One-week stands represent the intended temporary-chat experience. Automatic archiving or deletion after seven days is not implemented.
+- Temporary chats represent the intended short-lived conversation experience. Automatic archiving or deletion is not implemented.
 - Further work is needed to validate the experience with users and improve persistence, accessibility, responsive behavior, and test coverage.
