@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Menu } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
+import { Button, Menu } from 'antd';
 import type { MockMenuItems } from '../../mock/menuItems';
 import { getAncestorKeys } from '../../utils/getAncestorKeys';
 import './SideBar.css';
@@ -8,12 +9,14 @@ interface SideBarProps {
   items: MockMenuItems;
   selectedKey: string;
   onMenuSelect: (key: string) => void;
+  onClose?: () => void;
 }
 
 const SideBar: React.FC<SideBarProps> = ({
   items,
   selectedKey,
   onMenuSelect,
+  onClose,
 }) => {
   const [openKeys, setOpenKeys] = useState([
     'projects',
@@ -33,6 +36,15 @@ const SideBar: React.FC<SideBarProps> = ({
     <>
       <div className="sidebar-brand">
         <img src={`${process.env.PUBLIC_URL}/assets/logo.png`} alt="Tidy AI" />
+        {onClose && (
+          <Button
+            aria-label="Close navigation"
+            className="sidebar-close-button"
+            icon={<CloseOutlined />}
+            onClick={onClose}
+            type="text"
+          />
+        )}
       </div>
       <Menu
         onClick={({ key }) => onMenuSelect(key)}

@@ -1,0 +1,43 @@
+.mobile-navigation-bar {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .desktop-sidebar.ant-layout-sider {
+        display: none;
+    }
+
+    .app-content.ant-layout-content {
+        flex-direction: column;
+    }
+
+    .mobile-navigation-bar {
+        display: flex;
+        flex: 0 0 auto;
+        padding: 8px 16px;
+    }
+
+    .mobile-navigation-button.ant-btn {
+        width: 40px;
+        height: 40px;
+        color: var(--neutral-3);
+        font-size: 18px;
+    }
+
+    .mobile-navigation-button.ant-btn:focus-visible {
+        outline: 2px solid var(--neutral-7);
+        outline-offset: 2px;
+    }
+
+    .landing-view,
+    .chat-page {
+        height: auto;
+        min-height: 0;
+        flex: 1 1 0;
+    }
+
+    .landing-view {
+        overflow-y: auto;
+        align-items: safe center;
+    }
+}

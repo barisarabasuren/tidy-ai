@@ -40,6 +40,8 @@ Open [http://localhost:3000](http://localhost:3000).
 3. Send the prompt to see the conversation added to the sidebar.
 4. Start a new chat with Keep it tidy turned off to see the default flow.
 
+On mobile, use the navigation button to open the sidebar over the page.
+
 ## Implementation and limitations
 
 This is a frontend prototype built with React, TypeScript, CSS, and Ant Design, not a production AI chat service.
